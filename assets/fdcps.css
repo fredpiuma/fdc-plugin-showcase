@@ -1,0 +1,102 @@
+/* FDC Plugin Showcase — segue o design system do fredericodecastro.com.br */
+.fdcps-icon { flex-shrink: 0; }
+
+/* Botão primário (download) */
+.fdcps-btn {
+	display: inline-flex; align-items: center; gap: 10px;
+	padding: 16px 28px; border-radius: 8px;
+	font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2;
+	text-decoration: none !important; cursor: pointer;
+	transition: background-color .2s, transform .2s;
+}
+.fdcps-btn--primary { background: #E25713; color: #fff !important; }
+.fdcps-btn--primary:hover, .fdcps-btn--primary:focus-visible { background: #C44A0F; }
+.fdcps--escuro .fdcps-btn--primary:hover, .fdcps-btn--primary.fdcps-on-dark:hover { background: #FF6B24; }
+.fdcps-btn__sub { font-weight: 400; font-size: 13px; opacity: .8; }
+.fdcps-btn:focus-visible, .fdcps-gh:focus-visible, .fdcps-cli__copy:focus-visible { outline: 2px solid #FF8A4C; outline-offset: 3px; }
+
+/* Link discreto do GitHub */
+.fdcps-gh {
+	display: inline-flex; align-items: center; gap: 8px;
+	font-size: 15px; font-weight: 500; color: #5A5F73 !important;
+	text-decoration: none !important; border-bottom: 1px solid transparent;
+	transition: color .2s, border-color .2s;
+}
+.fdcps-gh:hover { color: #1F2341 !important; border-bottom-color: currentColor; }
+.fdcps-gh.fdcps--escuro { color: #C9CCE0 !important; }
+.fdcps-gh.fdcps--escuro:hover { color: #fff !important; }
+
+/* Selos */
+.fdcps-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fdcps-meta li {
+	margin: 0; padding: 6px 12px; border-radius: 999px;
+	font-size: 13px; font-weight: 500; line-height: 1.3;
+	background: #F5F6FA; color: #3D4257; border: 1px solid #ECEEF4;
+}
+.fdcps-meta.fdcps--escuro li { background: rgba(255,255,255,.08); color: #E6E8F2; border-color: rgba(255,255,255,.16); }
+
+/* Comando WP-CLI */
+.fdcps-cli {
+	display: flex; align-items: stretch;
+	background: #1F2341; border-radius: 10px; overflow: hidden;
+	border: 1px solid #2D3366;
+}
+.fdcps-cli__code {
+	flex: 1; min-width: 0; display: block;
+	padding: 14px 16px; overflow-x: auto; white-space: nowrap;
+	background: transparent !important; color: #E6E8F2 !important;
+	font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	scrollbar-width: thin;
+}
+.fdcps-cli__prompt { color: #FF8A4C; user-select: none; }
+.fdcps-cli__copy {
+	display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+	padding: 0 16px; border: 0; border-left: 1px solid #2D3366; border-radius: 0;
+	background: #2D3366; color: #E6E8F2; cursor: pointer;
+	font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+	transition: background-color .2s, color .2s;
+}
+.fdcps-cli__copy:hover { background: #E25713; color: #fff; }
+.fdcps-cli__copy.is-copied { background: #12880E; color: #fff; }
+
+/* Requisitos */
+.fdcps-req { margin: 0; display: grid; gap: 0; }
+.fdcps-req__row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #ECEEF4; }
+.fdcps-req__row:last-child { border-bottom: 0; }
+.fdcps-req dt { margin: 0; font-weight: 600; color: #1F2341; }
+.fdcps-req dd { margin: 0; color: #5A5F73; }
+.fdcps-req.fdcps--escuro dt { color: #fff; }
+.fdcps-req.fdcps--escuro dd { color: #C9CCE0; }
+.fdcps-req.fdcps--escuro .fdcps-req__row { border-color: rgba(255,255,255,.12); }
+
+/* Cards de instalação */
+.fdcps-install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.fdcps-install__card {
+	display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+	padding: 32px 28px; background: #fff; border: 1px solid #ECEEF4; border-radius: 16px;
+	box-shadow: 0 12px 40px rgba(31,35,65,.08);
+}
+.fdcps-install__card .fdcps-cli { align-self: stretch; }
+.fdcps-install__icon {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 48px; height: 48px; border-radius: 12px; background: #FDEEE6; color: #E25713;
+}
+.fdcps-install__icon .fdcps-icon { width: 22px; height: 22px; }
+.fdcps-install__title { margin: 0 !important; font-size: 20px !important; font-weight: 700; color: #1F2341; line-height: 1.3; }
+.fdcps-install__text, .fdcps-install__note { margin: 0; font-size: 15px; line-height: 1.7; color: #5A5F73; }
+.fdcps-install__note { font-size: 13px; color: #8F93A8; }
+.fdcps-install__steps { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #5A5F73; }
+.fdcps-install__steps li { margin: 0 0 6px; }
+.fdcps-install__steps li::marker { color: #E25713; font-weight: 700; }
+.fdcps-install__steps strong { color: #3D4257; }
+.fdcps-install__card .fdcps-btn { margin-top: auto; }
+.fdcps-install--sem-zip { display: block; padding: 28px; border: 1px dashed #D5D8E4; border-radius: 16px; color: #5A5F73; }
+.fdcps-install--sem-zip p { margin: 0 0 12px; }
+
+@media (max-width: 767px) {
+	.fdcps-install { grid-template-columns: 1fr; }
+	.fdcps-install__card { padding: 28px 20px; }
+	.fdcps-req__row { grid-template-columns: 1fr; gap: 2px; }
+	.fdcps-cli__copy .fdcps-cli__label { display: none; }
+	.fdcps-cli__copy { padding: 0 14px; }
+}
