@@ -41,23 +41,28 @@
 	background: #1F2341; border-radius: 10px; overflow: hidden;
 	border: 1px solid #2D3366;
 }
-.fdcps-cli__code {
-	flex: 1; min-width: 0; display: block;
-	padding: 14px 16px; overflow-x: auto; white-space: nowrap;
+.fdcps-cli .fdcps-cli__code {
+	flex: 1; min-width: 0; display: block; margin: 0;
+	padding: 14px 16px; border: 0; border-radius: 0;
+	white-space: normal; word-break: break-all; overflow-wrap: anywhere;
 	background: transparent !important; color: #E6E8F2 !important;
 	font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-	scrollbar-width: thin;
 }
 .fdcps-cli__prompt { color: #FF8A4C; user-select: none; }
-.fdcps-cli__copy {
-	display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-	padding: 0 16px; border: 0; border-left: 1px solid #2D3366; border-radius: 0;
-	background: #2D3366; color: #E6E8F2; cursor: pointer;
+/* Reset forte: o tema aplica cor e borda em todo [type=button] */
+.fdcps-cli button.fdcps-cli__copy,
+.fdcps-cli button.fdcps-cli__copy:focus {
+	display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
+	margin: 0; padding: 0 16px; min-height: 100%;
+	border: 0 !important; border-left: 1px solid #3A4075 !important; border-radius: 0 !important;
+	background: #2D3366 !important; color: #E6E8F2 !important; box-shadow: none !important;
+	cursor: pointer; text-transform: none; letter-spacing: normal;
 	font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
 	transition: background-color .2s, color .2s;
 }
-.fdcps-cli__copy:hover { background: #E25713; color: #fff; }
-.fdcps-cli__copy.is-copied { background: #12880E; color: #fff; }
+.fdcps-cli button.fdcps-cli__copy:hover { background: #E25713 !important; color: #fff !important; }
+.fdcps-cli button.fdcps-cli__copy.is-copied { background: #12880E !important; color: #fff !important; }
+.fdcps-cli__copy .fdcps-icon { width: 16px; height: 16px; }
 
 /* Requisitos */
 .fdcps-req { margin: 0; display: grid; gap: 0; }

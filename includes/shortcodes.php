@@ -4,6 +4,14 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'wp_enqueue_scripts', 'fdcps_register_assets' );
 add_action( 'init', 'fdcps_register_shortcodes' );
 
+/* Editor e preview do Elementor: os shortcodes são renderizados via AJAX, então o CSS precisa vir antes. */
+add_action( 'elementor/preview/enqueue_styles', 'fdcps_enqueue' );
+add_action( 'elementor/frontend/after_enqueue_styles', function () {
+	if ( isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		fdcps_enqueue();
+	}
+} );
+
 function fdcps_register_assets() {
 	wp_register_style( 'fdcps', FDCPS_URL . 'assets/fdcps.css', array(), FDCPS_VERSION );
 	wp_register_script( 'fdcps', FDCPS_URL . 'assets/fdcps.js', array(), FDCPS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
