@@ -47,8 +47,12 @@ function fdcps_register_taxonomy() {
 				'add_new_item'  => 'Adicionar tipo',
 				'edit_item'     => 'Editar tipo',
 			),
-			'public'            => true,
+			// Só organiza os plugins (eyebrow do card); sem páginas próprias, fora do sitemap.
+			'public'            => false,
 			'publicly_queryable'=> false,
+			'show_ui'           => true,
+			'show_in_nav_menus' => false,
+			'show_tagcloud'     => false,
 			'hierarchical'      => true,
 			'show_in_rest'      => true,
 			'show_admin_column' => true,
@@ -91,3 +95,28 @@ function fdcps_register_meta() {
 		);
 	}
 }
+
+/* Garantia extra: a taxonomia nunca entra no sitemap do Yoast. */
+add_filter(
+	'wpseo_sitemap_exclude_taxonomy',
+	function ( $exclude, $taxonomy ) {
+		return FDCPS_TAXONOMY === $taxonomy ? true : $exclude;
+	},
+	10,
+	2
+);
+
+/* /plugins/ (base das URLs) leva para a página de listagem com 301. */
+add_action(
+	'template_redirect',
+	function () {
+		global $wp;
+		if ( 'plugins' !== trim( (string) $wp->request, '/' ) ) {
+			return;
+		}
+		$url = apply_filters( 'fdcps_listing_url', home_url( '/plugins-wordpress-woocommerce/' ) );
+		wp_safe_redirect( $url, 301, 'FDC Plugin Showcase' );
+		exit;
+	},
+	0
+);

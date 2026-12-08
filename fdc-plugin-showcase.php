@@ -3,7 +3,7 @@
  * Plugin Name:       FDC Plugin Showcase
  * Plugin URI:        https://www.fredericodecastro.com.br/plugins-wordpress-woocommerce/
  * Description:       Vitrine dos plugins publicados no GitHub: post type "Plugin", campos SCF, botão de download do .zip, comando WP-CLI com botão de copiar e schema SoftwareApplication.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Frederico de Castro
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FDCPS_VERSION', '1.0.1' );
+define( 'FDCPS_VERSION', '1.0.2' );
 define( 'FDCPS_FILE', __FILE__ );
 define( 'FDCPS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FDCPS_URL', plugin_dir_url( __FILE__ ) );
